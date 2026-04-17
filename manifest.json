@@ -1,0 +1,16 @@
+{
+    "name": "BEDFORD HOUSE",
+    "short_name": "BEDFORD",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0b0c10",
+    "theme_color": "#0b0c10",
+    "description": "Bedford House Control Panel",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

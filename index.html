@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BEDFORD HOUSE</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b0c10">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>BEDFORD HOUSE</h1>
+            <p class="subtitle">Smart Environment Control</p>
+        </header>
+
+        <main>
+            <div class="device-grid">
+                <!-- Shelly Plug US G4 -->
+                <div class="device-card" id="plug-117" data-ip="10.0.0.117">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="icon-container">
+                            <svg class="plug-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg>
+                        </div>
+                        <div class="device-info">
+                            <h2>Shelly Plug</h2>
+                            <span class="status-indicator" id="plug-status">Local Control</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-on" id="btn-on">ON</button>
+                            <button class="action-btn btn-off" id="btn-off">OFF</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduling Section -->
+                <div class="schedule-section">
+                    <div class="schedule-header">
+                        <h2>Active Schedules</h2>
+                        <button class="action-btn btn-add-mini" id="btn-show-add">+ Add Timer</button>
+                    </div>
+                    
+                    <div id="schedule-list" class="schedule-list">
+                        <p class="empty-state">Loading schedules...</p>
+                    </div>
+
+                    <!-- Add Schedule Form Modal (Hidden by default) -->
+                    <div id="add-schedule-modal" class="modal-overlay hidden">
+                        <div class="modal-content device-card">
+                            <h3>Create New Automation</h3>
+                            <div class="form-group">
+                                <label>Time (Daily)</label>
+                                <input type="time" id="schedule-time" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Action</label>
+                                <select id="schedule-action">
+                                    <option value="true">Turn ON</option>
+                                    <option value="false">Turn OFF</option>
+                                </select>
+                            </div>
+                            <div class="modal-actions">
+                                <button class="action-btn btn-cancel" id="btn-cancel-schedule">Cancel</button>
+                                <button class="action-btn btn-on" id="btn-save-schedule">Save Timer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
